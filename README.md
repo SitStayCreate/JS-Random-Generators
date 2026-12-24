@@ -1,5 +1,6 @@
 # JS-Random-Generators
 Tools provided for generating random integers and random strings created with Math.random()
+                                 
                                  SitStayCreate License
                            Version 1.0, December 2026
                         https://www.sitstaycreate.com/Copy-Right.html
