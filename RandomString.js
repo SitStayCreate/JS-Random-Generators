@@ -14,13 +14,13 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 import {RandomInt} from "./RandomInt.js"
 
 export function RandomString(){
-    const capitals = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    const lowers = "abcdefghijklmnopqrstuvwxyz";
-    const numeric = "0123456789";
-    this.charBank = capitals + lowers + numeric;
+    this.capitals = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    this.lowers = "abcdefghijklmnopqrstuvwxyz";
+    this.numeric = "0123456789";
 }
 
-RandomString.prototype.generate = function(length){
+RandomString.prototype.generateAlphaNumeric = function(length){
+    const charBank = this.capitals + this.lowers + this.numeric;
     // Initialize RandomInt
     var randomInt = new RandomInt(0, this.charBank.length);
     // Initialize generated string
@@ -28,7 +28,52 @@ RandomString.prototype.generate = function(length){
 
     // Generate random string
     for (let count = 0; count < length; count++) {
-        generatedString += this.charBank.charAt(randomInt.generate());
+        generatedString += charBank.charAt(randomInt.generate());
+    }
+
+    return generatedString;
+};
+
+RandomString.prototype.generateAlpha = function(length){
+    const charBank = this.capitals + this.lowers;
+    // Initialize RandomInt
+    var randomInt = new RandomInt(0, this.charBank.length);
+    // Initialize generated string
+    var generatedString = "";
+
+    // Generate random string
+    for (let count = 0; count < length; count++) {
+        generatedString += charBank.charAt(randomInt.generate());
+    }
+
+    return generatedString;
+};
+
+RandomString.prototype.generateLowerCase = function(length){
+    const charBank = this.lowers;
+    // Initialize RandomInt
+    var randomInt = new RandomInt(0, this.charBank.length);
+    // Initialize generated string
+    var generatedString = "";
+
+    // Generate random string
+    for (let count = 0; count < length; count++) {
+        generatedString += charBank.charAt(randomInt.generate());
+    }
+
+    return generatedString;
+};
+
+RandomString.prototype.generateUpperCase = function(length){
+    const charBank = this.capitals;
+    // Initialize RandomInt
+    var randomInt = new RandomInt(0, this.charBank.length);
+    // Initialize generated string
+    var generatedString = "";
+
+    // Generate random string
+    for (let count = 0; count < length; count++) {
+        generatedString += charBank.charAt(randomInt.generate());
     }
 
     return generatedString;

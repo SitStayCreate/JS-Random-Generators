@@ -32,6 +32,18 @@ function testRandomInt(cycles){
     }
 }
 
+function testRandomString(cycles){
+    var assert = true;
+    const capitals = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowers = "abcdefghijklmnopqrstuvwxyz";
+    const numeric = "0123456789";
+    var testSet = capitals + lowers + numeric;
+    const randomString = new RandomString();
+    // TODO: Generate strings and remove chars until complete set is matched
+    var generatedString = randomString.generate();
+    
+}
+
 console.log("Test RandomInt.js");
 console.log("Assert: Passed");
 testRandomInt(10000);
