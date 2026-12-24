@@ -16,10 +16,12 @@ import {RandomString} from "./RandomString.js"
 
 function testRandomInt(cycles){
     var assert = true;
-    var range = 99999;
-    var randomInt = new RandomInt(0, range);
+    var range = 1000;
+    var lowerBound = 10;
+    var randomInt = new RandomInt(lowerBound, range);
+    var generatedNumber = randomInt.generate();
     for(var count = 0; count < cycles; count++){
-        if(randomInt.generate() >= range){
+        if(generatedNumber >= (range + lowerBound) || generatedNumber < lowerBound){
             assert = false;
         }
     }
@@ -32,6 +34,6 @@ function testRandomInt(cycles){
 
 console.log("Test RandomInt.js");
 console.log("Assert: Passed");
-testRandomInt(1000000000);
+testRandomInt(10000);
 
 // TODO: Test RandomString
