@@ -22,7 +22,7 @@ export function RandomString(){
 RandomString.prototype.generateAlphaNumeric = function(length){
     const charBank = this.capitals + this.lowers + this.numeric;
     // Initialize RandomInt
-    var randomInt = new RandomInt(0, this.charBank.length);
+    var randomInt = new RandomInt(0, charBank.length);
     // Initialize generated string
     var generatedString = "";
 
@@ -37,7 +37,7 @@ RandomString.prototype.generateAlphaNumeric = function(length){
 RandomString.prototype.generateAlpha = function(length){
     const charBank = this.capitals + this.lowers;
     // Initialize RandomInt
-    var randomInt = new RandomInt(0, this.charBank.length);
+    var randomInt = new RandomInt(0, charBank.length);
     // Initialize generated string
     var generatedString = "";
 
@@ -52,7 +52,7 @@ RandomString.prototype.generateAlpha = function(length){
 RandomString.prototype.generateLowerCase = function(length){
     const charBank = this.lowers;
     // Initialize RandomInt
-    var randomInt = new RandomInt(0, this.charBank.length);
+    var randomInt = new RandomInt(0, charBank.length);
     // Initialize generated string
     var generatedString = "";
 
@@ -67,7 +67,7 @@ RandomString.prototype.generateLowerCase = function(length){
 RandomString.prototype.generateUpperCase = function(length){
     const charBank = this.capitals;
     // Initialize RandomInt
-    var randomInt = new RandomInt(0, this.charBank.length);
+    var randomInt = new RandomInt(0, charBank.length);
     // Initialize generated string
     var generatedString = "";
 
